@@ -7,6 +7,11 @@
     <meta name="description" content="Holiness Kerandi, data engineer. I make messy data trustworthy: validated pipelines for a live platform over 50K+ incarceration records and 670K+ rows of F1 telemetry.">
     <link href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@400;500;600&family=Instrument+Sans:wdth,wght@75..100,400..700&family=Geist+Mono:wght@400;500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,700;0,900;1,500;1,700&family=Space+Mono:wght@400;700&family=Titillium+Web:ital,wght@0,600;0,700;0,900;1,900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="./home.css" />
+    <style>
+        .babe-cover img { width: 100%; max-width: 460px; margin: 0 auto; transition: transform .3s ease; }
+        .babe-cover:hover img { transform: translateY(-6px); }
+        @media (prefers-reduced-motion: reduce) { .babe-cover img { transition: none; } }
+    </style>
 </head>
 
 <body class="pro">
@@ -236,65 +241,19 @@
             <p class="section-index">04 — Builds</p>
             <h2 class="section-title">Things I've shipped</h2>
 
-            <article class="babe">
-                <!-- Screenshots: retake these with demo data (made-up name, entries and photos), then save them as:
-                     img/babe-home.png, img/babe-cycles.png, img/babe-doctor.png -->
-                <div class="babe-gallery babe-gallery--phones">
-                    <img src="img/lockscreen_babe.jpeg"
-                         alt="babe! lockscreen"
-                         loading="lazy">
-                    <img src="img/babe_cycles.jpeg"
-                         alt="My cycles: a month calendar marking bleeding, sick days and diary days, with a cycle history strip for each cycle."
-                         loading="lazy">
-                    <img src="img/sicklog_babe.jpeg"
-                         alt="Send to your doctor: choose a month, six months or the year so far, and preview the one message that will be sent."
-                         loading="lazy">
-                         <img src="img/home_babe.jpeg"
-                         alt="babe! home screen: a daily affirmation, recent days with the song of the day, and the diary, go-to's, cycles and sick log."
-                         loading="lazy">
-                    <img src="img/goto_babe.jpeg"
-                         loading="lazy">
-                    <img src="img/sealed_babe.jpeg"
-                         loading="lazy">
-                </div>
-
+            <article class="babe babe--album">
+                <a class="babe-cover" href="babe.html"><img src="babe/cover.jpg" alt="babe, the album: open the tracklist" loading="lazy"></a>
                 <div class="babe-text">
-                    <p class="status">In testing · iOS (TestFlight) and Android · Since March 2026</p>
-                    <h3 class="babe-title">babe!</h3>
-                    <p class="babe-lede">
-                        A private diary for the days you're fine, and the ones you're not. It began as a way to log
-                        your health and grew into a way to reach your people sooner.
-                    </p>
+                    <p class="status">In beta on iOS and Android · Out March 7, 2027</p>
+                    <h3 class="babe-title">babe</h3>
+                    <p class="babe-lede">A private diary for the days you're fine, and the ones you're not. One month, told as an album in five parts.</p>
                     <dl class="casefile">
                         <div><dt>Role</dt><dd>Solo: design, build, testing</dd></div>
                         <div><dt>Stack</dt><dd>React Native, Expo, SQLite</dd></div>
                         <div><dt>Data problem</dt><dd>Health data that must never leave the phone, and never be lost</dd></div>
                         <div><dt>Outcome so far</dt><dd>In beta with 14 testers, 8 on iOS and 6 on Android</dd></div>
                     </dl>
-                    <dl class="layers layers--compact">
-                        <div>
-                            <dt>The problem</dt>
-                            <dd>You stay busy. You say you're fine. You go quiet. The people who love you can tell something's up; they just don't know how to reach in.</dd>
-                        </div>
-                        <div>
-                            <dt>What it does today</dt>
-                            <dd>A daily diary for body feelings, wins, a photo and the song you had on repeat. A cycle calendar with a history strip for every cycle. A searchable sick log that turns a month, six months or the year so far into one message for your doctor. Go-to's for the hard days (remedies, recipes, products, places and people), sealed days that stay yours, and a face or fingerprint lock.</dd>
-                        </div>
-                        <div>
-                            <dt>The data design</dt>
-                            <dd>Local-first: everything lives on the device in SQLite, with no server, no account and no central store to breach. A normalised schema with idempotent upserts and additive, re-runnable migrations, so updates never lose entries. Cycles are derived from the days logged, not stored, keeping one source of truth.</dd>
-                        </div>
-                        <div>
-                            <dt>The trade-off</dt>
-                            <dd>No server means nothing to breach, but also no sync and no cloud backup. Encrypted local backup and restore is next, so privacy never costs anyone their history.</dd>
-                        </div>
-                        <div>
-                            <dt>Where it's going</dt>
-                            <dd>A gentle nudge when you've gone quiet, a one-tap "I need company" text, and a short note for your people on how to show up. It never diagnoses or predicts anything.</dd>
-                        </div>
-                    </dl>
-                    <p class="tech-line">React Native · Expo · JavaScript · SQLite · Local notifications · Biometric authentication</p>
-                
+                    <a class="btn btn-solid" href="babe.html">Open the album</a>
                 </div>
             </article>
 

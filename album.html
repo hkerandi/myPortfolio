@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>babe · coming soon</title>
+<meta name="description" content="babe, a private diary designed around Black women's health. Built on a construction site. Coming 7 March 2027.">
+
+<!-- FONTS
+     Montserrat = the bold poster text · Instrument Serif = the features list
+     Mrs Saint Delafield = the "babe." signature -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800&family=Instrument+Serif:ital@0;1&family=Mrs+Saint+Delafield&display=swap">
+
+<style>
+  /* COLOURS + FONTS, set once and reused below */
+  :root {
+    --wall: #ECEBE8;   /* the wall behind the frame */
+    --soft: #6B5446;   /* soft brown, for the back link */
+    --sans: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+    --serif: 'Instrument Serif', Georgia, serif;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--wall); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+
+  /* "← back to my work", top left */
+  .back { position: absolute; top: 24px; left: 28px; font-size: 13px; color: var(--soft); text-decoration: none; }
+
+  /* THE WALL: fills the screen and centres the poster */
+  .wallspace { min-height: 100vh; display: grid; place-items: center; padding: 70px 20px 40px; }
+
+  /* THE FRAME: silver border + shadow so it looks hung on the wall */
+  .frame { width: min(560px, 92vw); padding: 10px; background: linear-gradient(135deg, #FAFAFA, #DCDCDC); border-radius: 3px;
+    box-shadow: 0 1px 0 #fff inset, 0 24px 50px rgba(0,0,0,.18), 0 6px 14px rgba(0,0,0,.08); }
+
+  /* THE POSTER: A-size shape (1 : 1.414).
+     container-type lets the text use "cqw" units = % of the poster's width,
+     so everything shrinks with the poster on a phone */
+  .poster { position: relative; aspect-ratio: 1 / 1.414; overflow: hidden; container-type: inline-size; color: #fff; background: #333; }
+
+  /* COMING SOON MODE: the cover photo is grey while the poster has class "soon".
+     March: remove "soon" (or slide it away) and the photo fades to colour in 1.2s */
+  .art img { transition: filter 1.2s ease; }
+  .poster.soon .art img { filter: grayscale(1) contrast(1.05); }
+
+  /* BACKGROUND: the construction site drawing, always grey + darkened so white text reads */
+  .bleed { position: absolute; inset: -2%; filter: grayscale(1) blur(1.5px) brightness(.7) contrast(1.15); }
+  .bleed svg { width: 100%; height: 100%; display: block; }
+  /* a dark fade towards the bottom, behind the tracklist */
+  .poster::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(180deg, rgba(0,0,0,.05) 0%, rgba(0,0,0,.15) 55%, rgba(0,0,0,.55) 100%); }
+
+  /* THE COVER PHOTO: top 57% of the poster, with a shadow */
+  .art { position: absolute; z-index: 1; left: 7%; right: 7%; top: 6%; height: 57%; overflow: hidden; box-shadow: 0 2cqw 5cqw rgba(0,0,0,.35); }
+  .art img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+  /* the little black PRIVATE label, bottom-left of the photo */
+  .label { position: absolute; left: 3%; bottom: 4%; background: #111; color: #fff; border: 1.5px solid #fff; padding: .7cqw 1.2cqw; text-align: center;
+    font-size: 1.35cqw; line-height: 1.25; font-weight: 800; letter-spacing: .1cqw; }
+  .label b { display: block; font-size: 2.1cqw; letter-spacing: .3cqw; }
+
+  /* THE BOTTOM HALF: a white line, then 3 columns (features, features, credits) */
+  .info { position: absolute; z-index: 1; left: 7%; right: 7%; top: 65%; bottom: 4.5%; border-top: 1.5px solid rgba(255,255,255,.85);
+    padding-top: 3cqw; display: grid; grid-template-columns: 1fr 1fr 1fr; column-gap: 3cqw; }
+
+  /* the features "tracklist", in Instrument Serif */
+  .info ol { list-style: none; margin: 0; padding: 0; font-family: var(--serif); font-weight: 400; font-size: 2.5cqw; line-height: 1.5; }
+
+  /* the right column: credits, right-aligned, bold caps */
+  .right { text-align: right; display: flex; flex-direction: column; font-size: 1.8cqw; font-weight: 800; text-transform: uppercase; line-height: 1.35; }
+  .right p { margin: 0 0 2.4cqw; }
+  .sig { font-family: 'Mrs Saint Delafield', cursive; text-transform: none; font-weight: 400; font-size: 5.4cqw; line-height: 1; margin: -1cqw 0 0; opacity: .9; }
+  .who { margin-top: auto; }   /* pushes "BABE" to the very bottom */
+  .who small { display: block; font-size: 1.6cqw; letter-spacing: .1cqw; }
+  .who strong { display: block; font-size: 4.6cqw; letter-spacing: .2cqw; }
+
+  /* "SCAN TO JOIN": a row of beads, centred at the bottom, links to the try-outs */
+  .scan { position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); text-align: center; text-decoration: none; font-size: 1.2cqw; font-weight: 800; letter-spacing: .25cqw; }
+  .scan .dots { display: flex; gap: .6cqw; align-items: center; justify-content: center; margin-bottom: .6cqw; }
+  .scan .dots i { display: block; border-radius: 50%; background: #fff; }
+
+  /* the tilted COMING SOON stamp (hide it in March) */
+  .stamp { position: absolute; z-index: 3; left: 50%; top: 18%; transform: translate(-50%, -50%) rotate(-6deg); border: .6cqw solid #fff; padding: 1.4cqw 3cqw;
+    font-weight: 800; font-size: 6.4cqw; letter-spacing: 1cqw; white-space: nowrap; color: #fff; background: rgba(0,0,0,.18); }
+</style>
+</head>
+<body>
+
+<!-- back to your portfolio home: change ./index.html if yours is named differently -->
+<a class="back" href="./index.html">← back to my work</a>
+
+<div class="wallspace">
+  <div class="frame">
+    <!-- "soon" = grey photo. Take it off in March for colour -->
+    <div class="poster soon" id="poster" role="img" aria-label="A poster for babe, coming soon. The cover is a close-up of cornrows and a gold hoop earring, over a greyscale construction site with a crane. Below, sixteen features are listed like a tracklist.">
+
+      <!-- BACKGROUND: the construction site, drawn in SVG -->
+      <div class="bleed" aria-hidden="true">
+        <svg viewBox="0 0 800 620" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <defs>
+            <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4F8CCB"/><stop offset=".7" stop-color="#A9CBEA"/><stop offset="1" stop-color="#E4EEF6"/></linearGradient>
+            <pattern id="win" width="26" height="30" patternUnits="userSpaceOnUse"><rect width="26" height="30" fill="#A8A49C"/><rect x="5" y="7" width="16" height="16" fill="#5C6670"/><rect x="5" y="7" width="16" height="4" fill="#8FA3B5"/></pattern>
+            <pattern id="win2" width="30" height="34" patternUnits="userSpaceOnUse"><rect width="30" height="34" fill="#C2674A"/><rect x="6" y="8" width="18" height="18" fill="#5A4A48"/></pattern>
+          </defs>
+          <rect width="800" height="620" fill="url(#sky)"/>
+          <!-- plane trails across the sky -->
+          <path d="M40 70 L470 22" stroke="#fff" stroke-width="2.4" opacity=".75"/><path d="M60 92 L430 52" stroke="#fff" stroke-width="1.4" opacity=".5"/>
+          <!-- left: a finished tower block -->
+          <rect x="40" y="150" width="210" height="470" fill="url(#win)"/><rect x="40" y="150" width="210" height="10" fill="#C9C5BC"/>
+          <!-- right: a block still going up, with scaffolding -->
+          <rect x="560" y="250" width="220" height="370" fill="url(#win2)"/>
+          <g stroke="#7A4A36" stroke-width="5"><path d="M565 250 V150 M637 250 V150 M709 250 V150 M775 250 V150"/></g>
+          <g stroke="#7A4A36" stroke-width="3"><path d="M560 200 H780 M560 150 H780"/></g>
+          <g stroke="#D9A23A" stroke-width="2" opacity=".9"><path d="M552 150 V620 M788 150 V620"/><path d="M552 180 H788 M552 230 H788 M552 280 H788 M552 330 H788 M552 380 H788 M552 430 H788 M552 480 H788"/>
+            <path d="M552 180 L788 230 M552 280 L788 330 M552 380 L788 430" opacity=".5"/></g>
+          <!-- the tower crane -->
+          <g stroke="#E8B930" stroke-width="3" fill="none">
+            <path d="M470 620 V70 M492 620 V70"/>
+            <path d="M470 600 L492 570 L470 540 L492 510 L470 480 L492 450 L470 420 L492 390 L470 360 L492 330 L470 300 L492 270 L470 240 L492 210 L470 180 L492 150 L470 120 L492 90"/>
+            <path d="M300 70 H790 M300 84 H790"/><path d="M300 84 L320 70 L340 84 L360 70 L380 84 L400 70 L420 84 L440 70 L460 84 M500 84 L520 70 L540 84 L560 70 L580 84 L600 70 L620 84 L640 70 L660 84 L680 70 L700 84 L720 70 L740 84 L760 70 L780 84"/>
+            <path d="M481 70 V30 M481 30 L300 70 M481 30 L790 70"/>
+          </g>
+          <rect x="300" y="84" width="46" height="34" fill="#6E6E6E"/>
+          <path d="M650 84 V250" stroke="#333" stroke-width="1.5"/><rect x="630" y="250" width="40" height="18" fill="#3B3B3B"/>
+          <!-- the site hoarding (fence) along the bottom -->
+          <rect x="0" y="520" width="800" height="100" fill="#ECEAE6"/><path d="M0 520 H800" stroke="#CFCBC4" stroke-width="3"/>
+          <g stroke="#D8D4CD" stroke-width="2"><path d="M120 520 V620 M260 520 V620 M400 520 V620 M540 520 V620 M680 520 V620"/></g>
+        </svg>
+      </div>
+
+      <!-- COVER: your photo. Keep cover.jpg in the same folder as this page -->
+      <div class="art" aria-hidden="true">
+        <img src="cover.jpg" alt="">
+        <div class="label"><b>PRIVATE</b>STAYS ON<br>YOUR PHONE</div>
+      </div>
+
+      <!-- STAMP: delete or hide this in March -->
+      <div class="stamp">COMING SOON</div>
+
+      <!-- BOTTOM HALF -->
+      <div class="info">
+        <!-- features, column 1 -->
+        <ol>
+          <li>1. Welcome</li><li>2. Home beads</li><li>3. How you feeling</li><li>4. Vibes</li>
+          <li>5. Seal today</li><li>6. Feeling off</li><li>7. Go-to's</li><li>8. Sick log</li>
+        </ol>
+        <!-- features, column 2 -->
+        <ol>
+          <li>9. Period dots</li><li>10. Song of the day</li><li>11. Podcast of the day</li><li>12. Photo of the day</li>
+          <li>13. Wrapped</li><li>14. On repeat</li><li>15. Just flagging…</li><li>16. Back up</li>
+        </ol>
+        <!-- credits column. In March: "Coming soon" becomes "Out now" -->
+        <div class="right">
+          <p>By a faceless<br>engineer</p>
+          <p>1st app<br>Coming soon<br>March 7, 2027</p>
+          <p>Features | Period<br>16 | 2026–2027</p>
+          <p class="sig">babe.</p>
+          <div class="who"><small>Recorded on a construction site</small><strong>BABE</strong></div>
+        </div>
+        <!-- the bead "code": goes to your try-outs page -->
+        <a class="scan" href="./babe-tryouts.html" aria-label="Join the try-outs">
+          <span class="dots" aria-hidden="true"></span>SCAN TO JOIN
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // draws the "scan" beads: each number is one bead's size (as % of poster width)
+  var sizes = [1.1, 1.8, 1.3, 2.3, 1.5, 1.0, 2.0, 1.4, 2.4, 1.2, 1.7, 1.1, 2.1, 1.5, 1.0];
+  var dots = document.querySelector('.scan .dots');
+  sizes.forEach(function (s) {
+    var i = document.createElement('i');            // make a bead
+    i.style.width = i.style.height = s + 'cqw';     // set its size
+    dots.appendChild(i);                            // add it to the row
+  });
+</script>
+</body>
+</html>

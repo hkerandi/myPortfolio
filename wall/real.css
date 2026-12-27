@@ -1,0 +1,201 @@
+@font-face { font-family: "Instrument Serif"; src: url(serif.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: "Instrument Sans"; src: url(sans.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+:root { --t: 0; --ink: #201d1f; }
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #e4e4e8; color: var(--ink); font: 450 1.125rem/1.55 "Instrument Sans", system-ui, sans-serif; overflow-x: hidden; }
+h1, h2, p, figure { margin: 0; }
+h1, h2 { font-family: "Instrument Serif", "Instrument Serif", serif; font-weight: 400; letter-spacing: -.012em; text-wrap: balance; }
+a { color: inherit; text-underline-offset: 5px; text-decoration-thickness: 1px; }
+a:focus-visible { outline: 2px solid var(--ink); outline-offset: 6px; }
+img { display: block; width: 100%; height: auto; }
+.paint { filter: url(#paint); mix-blend-mode: multiply; }
+a.paint { display: inline-block; text-decoration: none; }
+a.paint:hover { text-decoration: underline; text-decoration-thickness: 2px; }
+
+/* The photograph is the page. Its own joints are the layout. */
+.hero { position: relative; aspect-ratio: 1568 / 980; background: url(hero.avif) center / cover; }
+.hero > * { position: absolute; }
+.name { left: 3%; top: 4.5%; font: 1.7rem/1 "Instrument Serif", serif; text-decoration: none; max-width: 6ch; }
+.hero nav { left: 3%; top: 34%; display: grid; gap: .55rem; }
+.hero nav a { width: fit-content; }
+h1 { left: 27.5%; top: 7%; width: 62%; font-size: 9.2vw; line-height: .9; white-space: nowrap; }
+.flower { display: inline-block; font-size: .62em; margin-left: .02em; transform: translateY(-.12em) rotate(9deg); }
+.tag { left: 27.8%; top: 28.5%; width: 60%; font: 400 4.1vw/1 "Instrument Serif", Georgia, serif; letter-spacing: -.01em; }
+.lede { left: 27.8%; top: 42.5%; width: 50%; font-size: clamp(1rem, 1.42vw, 1.4rem); line-height: 1.5; }
+
+main section { position: relative; padding: 8vw 7vw; }
+main section, footer { box-shadow: inset 0 14px 12px -6px #2b272f99, inset 0 2px 0 #3f3a43c0; }
+/* One white wall, all the way down */
+.w { background: url(plaster2.avif) center top / 100% auto; }
+.b { background-image: url(plaster.avif); }
+.c { background-position: center bottom; }
+article > div { display: grid; gap: .8rem; max-width: 36ch; }
+h2 { font-size: clamp(2.8rem, 5vw, 5rem); line-height: .95; }
+.fact { color: #4a464b; }
+
+/* Prints pasted flat to the wall. The plaster shows through them a little. */
+.print { position: relative; display: block; box-shadow: -1px 2px 2px #3a353b59, -5px 9px 14px #3a353b3d; }
+.print img { filter: contrast(.93) saturate(.88) brightness(1.04); }
+.print { border: clamp(7px, .8vw, 12px) solid #f0ede7; }
+.print::after { content: ""; position: absolute; inset: 0; background: url(plaster.avif) center / 900px; mix-blend-mode: soft-light; opacity: .5; }
+.framed { position: relative; display: block; }
+/* Mahogany, hung well off the wall. The sun is up and to the right, so the shadow falls down and left. */
+.framed::before, .framed::after { content: ""; position: absolute; z-index: -1; inset: 0; background: #39323b; mix-blend-mode: multiply; }
+.framed::before { transform: translate(-3.2%, 2.6%); filter: blur(7px); opacity: .62; }
+.framed::after { transform: translate(-13%, 10%); filter: blur(24px); opacity: .46; }
+.p-babe, footer { isolation: isolate; }
+.p-prisons { display: grid; grid-template-columns: 1.75fr 1fr; gap: 4vw; align-items: end; }
+.p-prisons .print { transform: rotate(-.5deg); }
+.p-babe { display: grid; grid-template-columns: 1fr 1fr; gap: 4vw; align-items: center; margin: 0 0 0 16vw; }
+.p-f1 { display: grid; grid-template-columns: 1fr 1.6fr; gap: 4vw; align-items: center; }
+.p-f1 .print { transform: rotate(.4deg); }
+
+footer { min-height: 66.6vw; align-content: center; background: url(end.avif) left top / 100% 100%; padding: 9vw 7vw; display: grid; grid-template-columns: 24vw 1fr; gap: 7.5vw; align-items: end; }
+footer > div { display: grid; gap: 1.2rem; max-width: 46ch; }
+footer h2 { font-size: clamp(3rem, 6vw, 6.2rem); line-height: .92; }
+.out { display: flex; flex-wrap: wrap; gap: .5rem 1.8rem; font-size: 1.25rem; }
+
+/* You never see the screen. You only see the sun coming through it. */
+.sun, .dusk { position: fixed; inset: 0; pointer-events: none; overflow: hidden; mix-blend-mode: multiply; }
+.sun i { position: absolute; width: max(78vw, 760px); aspect-ratio: 5 / 6; right: -12vw; top: -28vh; background: url(light-straight.webp) center / 100% 100%; opacity: .27; transform-origin: 100% 0;
+  transform: translate(calc(var(--t) * -58vw), calc(var(--t) * 26vh)) rotate(calc(13deg - var(--t) * 24deg)) skewX(calc(-16deg + var(--t) * 30deg)); animation: air 11s ease-in-out infinite alternate; }
+@keyframes air { to { margin: 7px -9px 0 0; } }
+.dusk { background: linear-gradient(100deg, #ffe9cf, #fff4e8 70%); opacity: calc(var(--t) * .45); }
+
+@media (max-width: 760px) {
+  .hero { aspect-ratio: auto; min-height: 100svh; background-image: url(hero-tall.avif); background-size: 100% 100%; display: flex; flex-direction: column; padding: 1.2rem 1.25rem 7.5rem; }
+  .hero > * { position: static; } .name { max-width: none; font-size: 1.5rem; } .hero nav { display: flex; gap: 1.3rem; margin-top: .9rem; }
+  h1 { width: auto; font-size: 21vw; margin-top: auto; padding-top: 3rem; white-space: normal; } .tag { width: auto; margin-top: 1.2rem; font-size: 8.4vw; } .lede { width: auto; margin-top: 1.4rem; font-size: 1.125rem; }
+  .p-prisons, .p-babe, .p-f1, footer { grid-template-columns: 1fr; gap: 1.6rem; margin: 0; }
+  main section, footer { padding: 4rem 1.4rem; }.w { background-size: cover; }  footer { min-height: 0; background-image: url(plaster.avif); } .p-f1 .print { order: -1; }
+  .p-babe .framed { margin: 0 12% 0 6%; } .me { max-width: 66%; margin-left: 5%; } h2 { font-size: 3.1rem; }
+  .sun i { width: 150vw; right: -50vw; top: -10vh; opacity: .2; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .sun i { animation: none; } }
+/* Mesh shadow sits on the wall, behind the work */
+.sun { z-index: 1; }
+.hero > *, article, footer > * { z-index: 2; }
+article, footer > * { position: relative; }
+footer { isolation: auto; }
+
+/* Slim, straight lettering */
+@font-face { font-family: "Antonio"; src: url(antonio.woff2) format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "Archivo Narrow"; src: url(narrow.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+body { font-family: "Archivo Narrow", "Arial Narrow", sans-serif; font-size: 1.2rem; }
+h1, h2, .tag, .name { font-family: "Antonio", "Arial Narrow", sans-serif; font-weight: 300; letter-spacing: -.02em; }
+.name { font-size: 1.45rem; line-height: 1.15; }
+h1 { font-size: 8.8vw; line-height: 1; }
+.tag { font-size: 3.3vw; line-height: 1.1; }
+.lede { width: 46%; }
+h2 { font-size: clamp(2.5rem, 4.1vw, 4.1rem); line-height: 1.08; }
+footer h2 { font-size: clamp(2.8rem, 5vw, 5.2rem); line-height: 1.05; }
+
+article > div { max-width: 46ch; }
+footer > div { max-width: 62ch; }
+
+/* Straight-edged mesh, no round holes */
+.sun i { background-image: url(light-straight.webp); }
+
+@media (max-width: 760px) {
+  h1 { font-size: 19vw; }
+  .tag { font-size: 7.4vw; }
+  .lede { width: auto; font-size: 1.2rem; }
+}
+
+/* The mix: Antonio for titles, Instrument Serif for everything you read */
+body, .tag { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; letter-spacing: 0; }
+body { font-size: 1.45rem; line-height: 1.32; }
+.tag { font-size: 4.2vw; line-height: 1; }
+.lede { font-size: clamp(1.2rem, 1.75vw, 1.75rem); line-height: 1.3; width: 48%; }
+.out { font-size: 1.55rem; }
+
+@media (max-width: 760px) {
+  body { font-size: 1.35rem; }
+  .tag { font-size: 8.6vw; }
+  .lede { width: auto; font-size: 1.35rem; }
+}
+
+/* ---------- Touch: the frame answers your cursor ---------- */
+.framed { --mx: 0; --my: 0; }
+.framed::before { transform: translate(calc(-3.2% + var(--mx) * -2.2%), calc(2.6% + var(--my) * -1.6%)); }
+.framed::after { transform: translate(calc(-13% + var(--mx) * -7%), calc(10% + var(--my) * -5%)); }
+.framed img { transform: translate(calc(var(--mx) * 2px), calc(var(--my) * 2px)); }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .framed::before, .framed::after, .framed img { transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+}
+
+/* Step closer: the frame grows into the album page */
+@view-transition { navigation: auto; }
+.p-babe .framed img { view-transition-name: babe-cover; }
+::view-transition-group(babe-cover) { animation-duration: .65s; animation-timing-function: cubic-bezier(.3, .7, .1, 1); }
+::view-transition-old(babe-cover), ::view-transition-new(babe-cover) { height: 100%; width: 100%; object-fit: cover; object-position: 50% 12%; }
+@media (prefers-reduced-motion: reduce) { @view-transition { navigation: none; } }
+
+/* Keyboard: tabbing to a title also outlines its picture */
+a:focus-visible, button:focus-visible { outline: 3px solid var(--ink); outline-offset: 6px; }
+article:has(h2 a:focus-visible) :is(.print, .framed img) { outline: 3px solid var(--ink); outline-offset: 7px; }
+
+button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.visit { justify-self: start; display: inline-flex; align-items: center; min-height: 44px; font-size: 1.15em; }
+
+/* Copy email */
+.copy { position: relative; }
+.copied { position: absolute; min-width: calc(100% + 12px); text-align: center; left: 50%; top: 50%; transform: translate(-50%, -40%); background: var(--ink); color: #fff; font-size: 1.05rem; line-height: 1; padding: .5rem .8rem; white-space: nowrap; opacity: 0; transition: opacity .2s, transform .2s; pointer-events: none; }
+.copied.on { opacity: 1; transform: translate(-50%, -50%); }
+
+@media (max-width: 760px) {
+  main section, footer { padding: 5rem 1.4rem; }
+  .p-babe .framed { margin: 0 0 1rem 5%; }
+}
+@media (prefers-reduced-motion: reduce) { .copied { transition: none; } }
+
+/* Three years, cut into the wall. Oldest and deepest on the left. */
+.layers { position: relative; z-index: 2; margin-top: 7vw; }
+.layers::before { content: ""; display: block; aspect-ratio: 1800 / 560; background: url(layers.webp) center / 100% 100% no-repeat; }
+.layers ol { list-style: none; margin: .9rem 0 0; padding: 0; display: grid; grid-template-columns: 28fr 23fr 25.5fr 23.5fr; }
+.layers li { padding: 0 1.4rem 0 2%; line-height: 1.25; }
+.layers li:first-child { padding-left: 2.2%; }
+.layers b { display: block; font: 300 clamp(1.7rem, 2.7vw, 2.7rem)/1.25 "Antonio", "Arial Narrow", sans-serif; letter-spacing: -.02em; }
+@media (max-width: 760px) {
+  .layers { display: grid; grid-template-columns: 36% 1fr; gap: 1.2rem; margin-top: 4.5rem; }
+  .layers::before { aspect-ratio: auto; height: 100%; background-image: url(layers-tall.webp); }
+  .layers ol { margin: 0; grid-template-columns: 1fr; min-height: 660px; grid-template-rows: 24fr 25fr 26fr 25fr; }
+  .layers li, .layers li:first-child { padding: .4rem 0 0; }
+}
+
+/* The year labels stay under their own layer at every width */
+.layers ol { font-size: clamp(1.15rem, 1.85vw, 1.45rem); }
+@media (max-width: 900px) {
+  .layers { display: grid; grid-template-columns: minmax(110px, 32%) 1fr; gap: 1.2rem; }
+  .layers::before { aspect-ratio: auto; height: 100%; background-image: url(layers-tall.webp); }
+  .layers ol { margin: 0; min-height: 660px; grid-template-columns: 1fr; grid-template-rows: 24fr 25fr 26fr 25fr; font-size: 1.35rem; }
+  .layers li, .layers li:first-child { padding: .4rem 0 0; }
+}
+
+/* The base of the house, and the card on it */
+footer.base { position: relative; display: block; min-height: 0; padding: calc(5.5vw + 30px) 7vw 6vw; box-shadow: none; background: url(plinth.avif) center top / cover; }
+.base::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 12px; background: linear-gradient(#0000, #2b272f38); }
+.base .card { position: relative; z-index: 2; max-width: 1500px; margin: auto; display: grid; grid-template-columns: minmax(0, 1fr) clamp(200px, 23vw, 350px); gap: 5vw; align-items: center; padding: 5vw; color: #fff;
+  background: linear-gradient(#18181bf0, #18181bf0), url(plaster.avif) center / 1200px; box-shadow: -3px 4px 3px #000a, -16px 20px 34px #000b; }
+.say { display: grid; gap: 1.5rem; justify-items: start; }
+.base h2 { font-size: clamp(3rem, 6.3vw, 6.8rem); line-height: 1.04; max-width: 8.5em; }
+.say p { max-width: 43ch; text-wrap: pretty; font-size: clamp(1.4rem, 1.85vw, 1.9rem); line-height: 1.32; color: #dcd9d3; }
+.say .go { display: flex; flex-wrap: wrap; gap: .8rem; max-width: none; margin-top: .5rem; font-size: clamp(1.35rem, 1.6vw, 1.6rem); }
+.go a { display: inline-flex; align-items: center; min-height: 54px; padding: .3rem 1.6rem .4rem; color: #fff; background: #3c3c40; text-decoration: none; line-height: 1; transition: background .2s ease; }
+.go a:hover { background: #55555a; }
+.go .first { background: #fff; color: #18181b; } .go .first:hover { background: #dedbd4; }
+.say .addr { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; font-size: 1.45rem; margin: -.4rem 0; }
+.addr button { min-height: 44px; min-width: 44px; color: #fff; }
+.addr .copied { background: #fff; color: #18181b; }
+.say .won { font-size: 1.25rem; color: #aaa7a1; max-width: none; }
+.base :focus-visible { outline-color: #fff; }
+.base .framed { margin: 0; }
+.base .framed::before, .base .framed::after { background: #000; mix-blend-mode: normal; }
+@media (max-width: 760px) {
+  footer.base { padding: 4.2rem 1rem 3.2rem; background-image: url(plinth-tall.avif); }
+  .base .card { grid-template-columns: 1fr; padding: 2.6rem 1.4rem 2.4rem; gap: 2.4rem; }
+  .base .me { order: -1; max-width: 62%; margin: 0; }
+  .say .go { gap: .6rem; } .go a { padding-inline: 1.15rem; min-height: 50px; }
+}
+@media (min-width: 900px) and (max-width: 1200px) { .go a { padding-inline: 1.05rem; } .say .go { gap: .5rem; font-size: 1.3rem; } .base .card { gap: 3vw; } }

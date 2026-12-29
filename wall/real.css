@@ -199,3 +199,82 @@ footer.base { position: relative; display: block; min-height: 0; padding: calc(5
   .say .go { gap: .6rem; } .go a { padding-inline: 1.15rem; min-height: 50px; }
 }
 @media (min-width: 900px) and (max-width: 1200px) { .go a { padding-inline: 1.05rem; } .say .go { gap: .5rem; font-size: 1.3rem; } .base .card { gap: 3vw; } }
+
+/* Baddies: the road is a print, and the receipt is stuck over its edge */
+.p-car { display: grid; grid-template-columns: 1.75fr 1fr; gap: 7vw; align-items: center; }
+.stuck { position: relative; display: block; padding: 2.5vw 0; }
+.stuck .print { transform: rotate(.5deg); }
+.slip { position: absolute; width: 33%; right: -7.5%; top: 50%; transform: translateY(-50%) rotate(2.6deg); filter: drop-shadow(-1px 2px 1px #2b252c80) drop-shadow(-8px 11px 10px #2b252c80); transition: transform .45s cubic-bezier(.2, .7, .2, 1); }
+.stuck:hover .slip { transform: translateY(-51.5%) rotate(1.2deg); }
+article:has(h2 a:focus-visible) .stuck .print { outline: 3px solid var(--ink); outline-offset: 7px; }
+@media (max-width: 760px) {
+  .p-car { grid-template-columns: 1fr; gap: 1.4rem; }
+  .stuck { padding: 0 0 26%; margin-right: 4%; }
+  .slip { width: 44%; right: -3%; top: auto; bottom: 0; transform: rotate(2.6deg); }
+  .stuck:hover .slip { transform: rotate(2.6deg); }
+}
+@media (prefers-reduced-motion: reduce) { .slip { transition: none; } }
+
+/* PA: the numbers are cut into the wall */
+.full { margin: 0; }
+.full figcaption { text-wrap: balance; margin-top: .5rem; padding-left: 1.5%; font-size: 1.2rem; line-height: 1.3; color: #4a464b; }
+/* Things that move */
+.print video { display: block; width: 100%; height: auto; background: #0d0d0f; }
+.p-key { display: grid; grid-template-columns: 1.25fr 1fr; gap: 6vw; align-items: center; margin: 0 6vw 0 4vw; }
+.p-key .print { transform: rotate(-.5deg); }
+@media (max-width: 760px) { .p-key { grid-template-columns: 1fr; gap: 1.6rem; margin: 0; } .p-key .print { order: -1; margin-right: 10%; } }
+
+/* The PA map: the state set into the plaster, a lit window for each prison */
+.pa { position: relative; }
+.pa picture { display: block; }
+.pa .lv { position: absolute; inset: 0; transition: opacity .35s, filter .35s; }
+.pa[data-on="g"] .lv:not([data-l="g"]), .pa[data-on="y"] .lv:not([data-l="y"]), .pa[data-on="o"] .lv:not([data-l="o"]) { opacity: .1; filter: saturate(.2); }
+.pa i { position: absolute; width: 4.4%; aspect-ratio: 1; transform: translate(-50%, -50%); }
+.who { position: absolute; z-index: 3; transform: translate(var(--x, -50%), calc(-100% - 1.9vw)); padding: .1rem .55rem .2rem; background: #1d1b1d; color: #fff; font: 400 1.25rem/1.25 "Instrument Serif", serif; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity .15s; }
+.who.on { opacity: 1; }
+.full figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: .3rem 2rem; }
+.lvls { display: flex; flex-wrap: wrap; gap: 0 1.6rem; }
+.lvls button { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: 0; border: 0; background: none; color: var(--ink); font: 300 1.55rem/1 "Antonio", "Arial Narrow", sans-serif; cursor: pointer; }
+.lvls button::before { content: ""; width: .72em; height: .72em; background: var(--c); box-shadow: inset 1px 2px 2px #0005; }
+.lvls button span { color: #4a464b; }
+.lvls button:hover, .lvls button[aria-pressed="true"] { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 1px; }
+.lvls button:focus-visible { outline: 2px solid var(--ink); outline-offset: 4px; }
+.lvls [data-l="g"] { --c: #40e280; } .lvls [data-l="y"] { --c: #ffc848; } .lvls [data-l="o"] { --c: #ff622c; }
+@media (prefers-reduced-motion: reduce) { .pa .lv, .who { transition: none; } }
+
+/* One big map. The words sit above it, the years below it. */
+article.p-prisons { display: block; }
+.p-prisons > div { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem 5vw; align-items: end; max-width: none; margin-bottom: 3.2vw; }
+.p-prisons h2 { font-size: clamp(3.4rem, 8vw, 9rem); line-height: .92; }
+.p-prisons .about { display: grid; gap: .7rem; max-width: 40ch; }
+.p-prisons .full { width: min(100%, 140vh); }
+.pa.wait .lv { opacity: .04; }
+.pa.wait.lit .lv { opacity: 1; animation: lamp .9s both; }
+.pa.wait.lit .lv[data-l="g"] { animation-delay: .35s; } .pa.wait.lit .lv[data-l="y"] { animation-delay: 1.15s; } .pa.wait.lit .lv[data-l="o"] { animation-delay: 1.95s; }
+@keyframes lamp { 0% { opacity: .04; } 12% { opacity: .75; } 22% { opacity: .2; } 45% { opacity: .9; } 55% { opacity: .6; } 100% { opacity: 1; } }
+.pa[data-on] .lv { animation: none !important; }
+.pa.wait.lit[data-on="g"] .lv:not([data-l="g"]), .pa.wait.lit[data-on="y"] .lv:not([data-l="y"]), .pa.wait.lit[data-on="o"] .lv:not([data-l="o"]) { opacity: .1; }
+.pa i { width: 3.6%; }
+.years { margin-top: 5vw; }
+.years ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem 2.4rem; font-size: clamp(1.15rem, 1.6vw, 1.45rem); line-height: 1.25; }
+.years b { display: block; font: 300 clamp(1.7rem, 2.7vw, 2.7rem)/1.25 "Antonio", "Arial Narrow", sans-serif; letter-spacing: -.02em; }
+@media (max-width: 900px) { .p-prisons > div { grid-template-columns: 1fr; margin-bottom: 1.6rem; } .years ol { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .years ol { grid-template-columns: 1fr; } }
+.pa.done .lv { animation: none !important; }
+
+/* The pipeline, painted on the wall */
+.found { margin-top: 6vw; }
+.found > p { margin-top: 3.4vw; max-width: 50ch; font-size: clamp(1.25rem, 1.75vw, 1.6rem); line-height: 1.35; }
+.go-see { margin-top: 1rem; font-size: clamp(1.7rem, 2.6vw, 2.5rem); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.6rem 3vw; }
+.steps b { display: block; width: fit-content; font: 300 clamp(3.6rem, 8.6vw, 10rem)/1.12 "Antonio", "Arial Narrow", sans-serif; letter-spacing: -.04em; filter: url(#paint); mix-blend-mode: multiply; }
+.steps p { max-width: 24ch; font-size: clamp(1.2rem, 1.6vw, 1.5rem); line-height: 1.3; }
+.fix { display: block; margin-top: .35rem; color: #4a464b; } .fix s { margin-right: .9rem; text-decoration-thickness: 2px; text-decoration-color: #c8431a; } .fix span { white-space: nowrap; }
+@media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 480px) { .found { margin-top: 3.5rem; } .steps { gap: 1.8rem 1.2rem; } .found > p { margin-top: 2.2rem; } }
+.wins { display: block; margin-top: 5.6vw; }
+@media (max-width: 760px) { .wins { margin-top: 1.5rem; } .tag { text-wrap: balance; } }
+.lede { font-size: clamp(1.15rem, 1.75vw, 1.75rem); }
+.wins { font-size: clamp(1rem, 1.42vw, 1.4rem); }
+@media (min-width: 761px) { .tag { font-size: 5.4vw; } .lede { top: 44%; } .wins { position: absolute; top: 14.6vw; margin: 0; width: 62vw; } }
+.who { background: #f3f0ea; color: #1d1b1d; box-shadow: 0 3px 10px #0009; }

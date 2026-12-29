@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Key Frenzy, the arcade — Holiness Kerandi</title>
+<meta name="description" content="Play Key Frenzy, a typing game from 2024: type the word on each ghost before it reaches the jellyfish.">
+<link rel="stylesheet" href="keyfrenzy/arcade.css">
+</head>
+<body>
+<nav class="top" aria-label="Site"><a href="index.html#keyfrenzy">Holiness Kerandi</a><button id="sound" type="button" aria-pressed="true">Sound on</button></nav>
+<main class="room">
+  <section class="pitch">
+    <h1>The ghosts are coming for the jellyfish.</h1>
+    <p>Every ghost carries a word. Type it before they reach her.</p>
+  </section>
+
+  <section class="cabinet" aria-label="Key Frenzy arcade cabinet">
+    <div class="marquee"><img class="logo" src="keyfrenzy/logo.png" alt="Key Frenzy"></div>
+    <div class="bezel"><div class="screen">
+      <video id="attract" src="img/keyfrenzy_demo.mp4" autoplay muted loop playsinline aria-label="Footage of the original 2024 game"></video>
+      <canvas id="game" width="720" height="706" aria-label="Key Frenzy game screen"></canvas>
+      <div class="overlay" id="overlay">
+        <p id="msg">The original, 2024</p>
+        <p id="sub"></p>
+        <button id="start" type="button">Press start</button>
+      </div>
+    </div></div>
+    <div class="deck" id="deck" aria-label="Keyboard"></div>
+    <div class="base"><i></i><i></i></div>
+  </section>
+
+  <section class="card">
+    <h2>About this machine</h2>
+    <dl>
+      <div><dt>Built</dt><dd>2024, by a team, in Java</dd></div>
+      <div><dt>How</dt><dd>Agile sprints with Scrum</dd></div>
+      <div><dt>On this cabinet</dt><dd>The real game plays until you press start. Then it's a small browser version, remade so you can try it here.</dd></div>
+      <div><dt>Your best</dt><dd id="best">0</dd></div>
+    </dl>
+    <p class="live" id="live" role="status"></p>
+  </section>
+</main>
+<script src="keyfrenzy/game.js"></script>
+</body>
+</html>
